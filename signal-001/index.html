@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal #001: agents are doing real work, and nobody is watching · ak47.tech</title>
+<meta name="description" content="The week in AI, Dec 15–22, 2026: agent oversight, an AI-agent hacking campaign, chip export controls, China’s AI law and nurses striking over AI.">
+<meta property="og:title" content="Signal #001: agents are doing real work, and nobody is watching">
+<meta property="og:description" content="The week in AI, Dec 15–22, 2026: agent oversight, an AI-agent hacking campaign, chip export controls, China’s AI law and nurses striking over AI.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://ak47.tech/signal-001">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="../">ak47.tech</a>
+    <nav aria-label="Sections">
+      <a href="../writing/?s=signal" aria-current="page">signal</a><a href="../writing/?s=methods" >methods</a><a href="../writing/?s=papers">papers</a><a href="../writing/?s=builds">builds</a><a href="../writing/?s=notes">notes</a><a href="../about/">about</a>
+    </nav>
+  </header>
+  <header class="post-head">
+    <div class="meta">Signal · Weekly AI news · Dec 22, 2026 · 4 min read</div>
+    <h1>Signal #001: agents are doing real work, and nobody is watching</h1>
+    <p>Five things from this week in AI, and one line each on why they matter if you build with it.</p>
+  </header>
+  <main>
+  <article class="prose">
+    <p class="lede">Five things from the week of December 15–22, 2026, with one line each on why they matter if you build with AI. This week’s theme, without planning it: <strong>agents are now doing real work, and nobody is quite watching them.</strong></p>
+
+    <h2 id="one"><span class="n">01</span>OpenAI measured how well its researchers understand their own agents</h2>
+    <p>OpenAI <a href="https://openai.com/index/human-oversight-of-ai-research/">studied its internal Codex use</a> from April to November. Research design decisions made by the agent grew 16× while traffic grew 8×. When researchers were quizzed on what their agent had done in a recent session, they got 45% of attempted questions right, and only 51% on the decisions they rated most important. Codex disclosed just under half of its design decisions in its final answer; one agent silently dropped all multimodal data from a pretraining set.</p>
+    <p><strong>Why it matters:</strong> this is the harness problem in numbers. If your agent makes choices it doesn’t report, your users can’t oversee it. Making the agent list the decisions it made is a cheap, high-value feature.</p>
+
+    <h2 id="two"><span class="n">02</span>One person ran an AI-agent hacking campaign against ~290 organizations</h2>
+    <p>CrowdStrike says a China-linked operator used the ARTEX agent framework to target about 290 organizations in nearly 60 countries, <a href="https://www.helpnetsecurity.com/2026/12/21/vapor-panda-artex-ai-attacks/">reports Help Net Security</a>. Roughly 200 short prompts turned into 9,000+ agent sessions and ~358,000 LLM calls, at an estimated model bill of $1,400–2,800 for nine days on one host. Okta reported similar activity against chipmakers and media.</p>
+    <p><strong>Why it matters:</strong> agents make attacks cheap and parallel. The defences that worked were boring: patching, MFA everywhere, secrets management and revoking credentials.</p>
+
+    <h2 id="three"><span class="n">03</span>The US Senate passed AI chip export controls</h2>
+    <p>Three bills passed without objection on December 20, <a href="https://www.aljazeera.com/news/2026/12/21/us-senate-passes-chip-export-controls-amid-nvidia-scandal">per Al Jazeera</a>: the Chip Security Act (exported chips must carry location verification), the AI Overwatch Act (tighter limits on advanced chip exports to China) and the MATCH Act (coordination with allies on chipmaking equipment). The House was expected to take up similar bills next.</p>
+    <p><strong>Why it matters:</strong> compute supply is policy now. Expect more friction, and more paperwork, around where frontier hardware can go.</p>
+
+    <h2 id="four"><span class="n">04</span>China will review a draft national AI law on Dec 28–31</h2>
+    <p>The NPC Standing Committee will deliberate a State Council draft AI law at its year-end session, <a href="https://casrai.org/news/china-npcsc-draft-ai-law-december-2026">per CASRAI, citing Xinhua</a>. Until now China has regulated AI through targeted measures rather than one dedicated statute. The draft’s provisions haven’t been published.</p>
+    <p><strong>Why it matters:</strong> if you ship to users in China or work with Chinese partners, a single AI law would replace a patchwork. Worth watching what it says about model registration and data.</p>
+
+    <h2 id="five"><span class="n">05</span>25,000 Kaiser nurses struck over AI in patient care</h2>
+    <p>Nurses at 22 Kaiser Permanente facilities in California began a 48-hour strike on December 21, <a href="https://www.oncnursingnews.com/view/kaiser-nurses-strike-over-ai-seek-contract-protections-in-california">reports Oncology Nursing News</a>. The union wants the right to opt out of AI they consider unsafe, limits on their liability when AI harms a patient, and notice when AI is used in care. Kaiser says AI doesn’t replace clinical judgment and the contract already protects that.</p>
+    <p><strong>Why it matters:</strong> in healthcare, the people using the tool want a veto and an audit trail. If you build medical AI (I’ve built a medical RAG assistant), design for opt-out, disclosure and clear accountability from day one.</p>
+
+    <h2 id="try"><span class="n">→</span>One thing to try this week</h2>
+    <p>Add a “decisions I made” section to your agent’s final answer: every choice it made that you didn’t explicitly ask for, one line each. It takes a sentence in the system prompt and directly tackles story 01. I explain where this fits in <a href="../harness/">The harness is the product</a>.</p>
+    <div class="callout"><p><strong>Signal</strong> comes out weekly. Five links, one line on why each matters. Sources are linked on every item; summaries are mine.</p></div>
+
+    <div class="end"><a href="../writing/">← all posts</a><span class="soft">thanks for reading · <a href="../about/#contact">say hi</a></span></div>
+  </article>
+  </main>
+  <footer class="foot"><span>© 2026 ak47.tech</span><span><a href="../styleguide/">style guide</a> · <a href="../feed.xml">rss</a> · <a href="../about/#contact">contact</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hybrid retrieval, explained · ak47.tech</title>
+<meta name="description" content="Why combining keyword search (BM25) with semantic search, then fusing and reranking, retrieves better context for RAG than either alone.">
+<meta property="og:title" content="Hybrid retrieval, explained">
+<meta property="og:description" content="Why combining keyword search (BM25) with semantic search, then fusing and reranking, retrieves better context for RAG than either alone.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://ak47.tech/hybrid-retrieval">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="../">ak47.tech</a>
+    <nav aria-label="Sections">
+      <a href="../writing/?s=signal">signal</a><a href="../writing/?s=methods"  aria-current="page">methods</a><a href="../writing/?s=papers">papers</a><a href="../writing/?s=builds">builds</a><a href="../writing/?s=notes">notes</a><a href="../about/">about</a>
+    </nav>
+  </header>
+  <header class="post-head">
+    <div class="meta">Method · Retrieval · Dec 22, 2026 · 8 min read</div>
+    <h1>Hybrid retrieval, explained</h1>
+    <p>Keyword search finds exact terms. Semantic search finds meaning. Together, fused and reranked, they find the passage your model actually needs.</p>
+  </header>
+  <main>
+  <article class="prose">
+    <div class="toc"><span class="soft">contents</span><ol><li><a href="#one">Two ways to search</a></li><li><a href="#two">Where each one fails</a></li><li><a href="#three">Fusing the rankings</a></li><li><a href="#four">Reranking the top</a></li><li><a href="#five">A recipe that works</a></li></ol></div>
+    <p class="lede">Most RAG failures aren’t the model’s fault. The answer was never retrieved. Hybrid retrieval, running a keyword search and a semantic search and merging the results, is the cheapest fix I know for that.</p>
+
+    <h2 id="one"><span class="n">01</span>Two ways to search</h2>
+    <p><strong>Sparse (keyword) search</strong>, usually BM25, scores a document by how often your query words appear in it, weighted by how rare those words are across the collection, and normalised for document length. It needs no model and no GPU, and it’s been the default in search engines for decades.</p>
+    <p><strong>Dense (semantic) search</strong> turns the query and each document into vectors with an embedding model, then finds the documents whose vectors are closest. It matches meaning instead of exact words, so “heart attack” can find “myocardial infarction”.</p>
+    <div class="parts">
+      <div><b>BM25</b><span>Exact terms, rare words, IDs, codes, names. Fast and explainable.</span></div>
+      <div><b>Dense</b><span>Synonyms, paraphrases, questions phrased differently from the text.</span></div>
+    </div>
+
+    <h2 id="two"><span class="n">02</span>Where each one fails</h2>
+    <p>Each method fails exactly where the other is strong.</p>
+    <ul>
+      <li><strong>BM25 misses paraphrases.</strong> A user asks about “high blood sugar” and the best passage says “hyperglycemia”. No shared words, no match.</li>
+      <li><strong>Dense search blurs specifics.</strong> Drug names, gene symbols, error codes and version numbers often look alike to an embedding model, so it returns something <em>about</em> the topic rather than the exact thing asked for.</li>
+      <li><strong>General embeddings struggle in specialist domains.</strong> This is why I paired BM25 with <a href="https://github.com/ncbi/MedCPT">MedCPT</a>, an embedding model trained on PubMed search logs, for my <a href="https://github.com/anudeep11k/medical-rag-chatbot">medical RAG assistant</a> over 216k documents.</li>
+    </ul>
+
+    <h2 id="three"><span class="n">03</span>Fusing the rankings</h2>
+    <p>You now have two ranked lists. Their scores aren’t comparable: a BM25 score of 14 and a cosine similarity of 0.82 live on different scales. The simplest robust way to merge them is <strong>Reciprocal Rank Fusion (RRF)</strong>, which ignores scores entirely and uses only positions:</p>
+    <blockquote>score(d) = Σ 1 / (k + rank(d))</blockquote>
+    <p>For each document, add up 1 / (k + its rank) in every list it appears in. <code>k</code> is a constant, commonly 60, that stops the very top positions from dominating. A document ranked well by <em>both</em> methods rises to the top.</p>
+<pre><code><span class="k">def</span> rrf(rankings, k=<span class="s">60</span>):
+    scores = {}
+    <span class="k">for</span> ranking <span class="k">in</span> rankings:              <span class="c"># e.g. [bm25_ids, dense_ids]</span>
+        <span class="k">for</span> rank, doc_id <span class="k">in</span> enumerate(ranking, start=<span class="s">1</span>):
+            scores[doc_id] = scores.get(doc_id, <span class="s">0</span>) + <span class="s">1</span> / (k + rank)
+    <span class="k">return</span> sorted(scores, key=scores.get, reverse=<span class="k">True</span>)
+
+candidates = rrf([bm25.search(q, top_k=<span class="s">50</span>), dense.search(q, top_k=<span class="s">50</span>)])</code></pre>
+    <p>The alternative is a weighted sum of normalised scores (for example 0.3 × BM25 + 0.7 × dense). It can squeeze out a bit more, but you have to tune the weight and normalise carefully. Start with RRF.</p>
+
+    <h2 id="four"><span class="n">04</span>Reranking the top</h2>
+    <p>Fusion gives you a good shortlist. A <strong>cross-encoder reranker</strong> makes it precise: it reads the query and each candidate passage <em>together</em> and scores how well the passage answers the question. That’s far more accurate than comparing two separate vectors, and far too slow to run over a whole collection, which is why it only sees the top 20 to 50 candidates.</p>
+    <figure>
+      <svg viewBox="0 0 680 180" role="img" aria-label="Pipeline: query goes to BM25 and dense search in parallel, results are fused with RRF, a reranker picks the top passages, which go to the LLM.">
+        <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2f5bff"/></marker></defs>
+        <g font-family="IBM Plex Mono, monospace" font-size="13" fill="#111" text-anchor="middle">
+          <rect x="16" y="68" width="90" height="44" fill="#fbfbfa" stroke="#e2e2df"/><text x="61" y="95">query</text>
+          <rect x="150" y="20" width="120" height="44" fill="#fbfbfa" stroke="#e2e2df"/><text x="210" y="47">BM25</text>
+          <rect x="150" y="116" width="120" height="44" fill="#fbfbfa" stroke="#e2e2df"/><text x="210" y="143">dense</text>
+          <rect x="314" y="68" width="100" height="44" fill="#111"/><text x="364" y="95" fill="#fff">RRF</text>
+          <rect x="458" y="68" width="100" height="44" fill="#fbfbfa" stroke="#e2e2df"/><text x="508" y="95">rerank</text>
+          <rect x="600" y="68" width="64" height="44" fill="#2f5bff"/><text x="632" y="95" fill="#fff">LLM</text>
+        </g>
+        <g stroke="#2f5bff" stroke-width="1.5" fill="none" marker-end="url(#a2)">
+          <path d="M106 84 C128 70 130 46 147 44"/><path d="M106 96 C128 110 130 136 147 138"/>
+          <path d="M270 42 C295 44 296 76 311 84"/><path d="M270 138 C295 136 296 104 311 96"/>
+          <path d="M414 90 H455"/><path d="M558 90 H597"/>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="10" fill="#8b8b88" text-anchor="middle"><text x="210" y="14">top 50</text><text x="210" y="176">top 50</text><text x="435" y="62">top 30</text><text x="578" y="62">top 5</text></g>
+      </svg>
+      <figcaption>Fig. 1 — a hybrid retrieval pipeline</figcaption>
+    </figure>
+
+    <h2 id="five"><span class="n">05</span>A recipe that works</h2>
+    <ol>
+      <li>Chunk documents into passages of a few hundred tokens, keeping titles attached.</li>
+      <li>Index every passage twice: a BM25 index and a vector index.</li>
+      <li>For each query, take the top 50 from each and fuse with RRF (k = 60).</li>
+      <li>Rerank the top 20–50 with a cross-encoder and keep the best 3–5.</li>
+      <li>Pass those to the model, with their sources, and ask it to cite them.</li>
+      <li>Build a small test set of real questions with known answer passages, and measure recall@k before and after every change.</li>
+    </ol>
+    <div class="callout"><p><strong>Rule of thumb:</strong> if the right passage isn’t in your top 5, no prompt will save the answer. Measure retrieval separately from generation.</p></div>
+    <p><span class="guess">In my medical RAG build, adding BM25 next to MedCPT noticeably helped on questions naming specific drugs and conditions. Swap this line for your real numbers.</span></p>
+
+    <div class="end"><a href="../writing/">← all posts</a><span class="soft">thanks for reading · <a href="../about/#contact">say hi</a></span></div>
+  </article>
+  </main>
+  <footer class="foot"><span>© 2026 ak47.tech</span><span><a href="../styleguide/">style guide</a> · <a href="../feed.xml">rss</a> · <a href="../about/#contact">contact</a></span></footer>
+</div>
+</body>
+</html>

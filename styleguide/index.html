@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style guide · ak47.tech</title>
+<meta name="description" content="The ak47.tech style kit: fonts, colors, type sizes, components and content rules.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+  .sg-h { font: 500 22px var(--font-mono); margin: 0 0 6px; }
+  .sg-p { color: var(--soft); margin: 0 0 20px; max-width: 620px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .sw { border: 1px solid var(--rule); background: var(--surface); }
+  .sw i { display: block; height: 64px; border-bottom: 1px solid var(--rule); }
+  .sw div { padding: 8px 10px; font-size: 12px; line-height: 1.5; }
+  .sw b { font-weight: 500; display: block; }
+  .spec { border-top: 1px solid var(--rule); }
+  .spec > div { display: grid; grid-template-columns: 1fr; gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+  @media (min-width: 640px) { .spec > div { grid-template-columns: 170px 1fr; align-items: baseline; } }
+  .spec > div > * { min-width: 0; }
+  .spec small { color: var(--soft); font-size: 12px; line-height: 1.5; }
+  .demo { border: 1px dashed var(--rule); padding: 16px; background: var(--surface); }
+  .two { display: grid; gap: 16px; }
+  @media (min-width: 640px) { .two { grid-template-columns: 1fr 1fr; } }
+  .do, .dont { border: 1px solid var(--rule); padding: 14px 16px; background: var(--surface); font-size: 14px; }
+  .do b { color: #1c7c3c; } .dont b { color: #b3261e; }
+  .do p, .dont p { margin: 6px 0 0; color: var(--soft); }
+  .spacer { display: flex; align-items: end; gap: 10px; flex-wrap: wrap; }
+  .spacer span { background: var(--hi); display: block; }
+  #dots { display: block; width: 210px; height: 66px; cursor: crosshair; }
+  table.ct { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.ct th, table.ct td { text-align: left; padding: 10px 8px 10px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  table.ct th { font-weight: 400; color: var(--soft); text-transform: uppercase; letter-spacing: .1em; font-size: 11px; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="../">ak47.tech</a>
+    <nav aria-label="Sections">
+      <a href="#identity">identity</a><a href="#color">color</a><a href="#type">type</a><a href="#components">components</a><a href="#content">content</a><a href="#files">files</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2 class="label"><span>Style guide · v1</span><span>Dec 2026</span></h2>
+    <p style="margin:0 0 12px;max-width:600px"><b style="font-weight:500">The ak47.tech kit.</b> One page that holds every decision about how the site looks and reads: fonts, colors, sizes, components and the rules for writing content.</p>
+    <p class="soft" style="margin:0;max-width:600px">The idea in one line: <b style="color:var(--ink);font-weight:500">a quiet index for loud ideas.</b> White paper, monospace, one blue. Content does the talking, ~80% writing and ~20% portfolio.</p>
+  </section>
+
+  <!-- IDENTITY -->
+  <section id="identity">
+    <h2 class="label"><span>01 · Identity</span></h2>
+    <div class="spec">
+      <div><span>Mark</span><span><canvas id="dots" aria-label="ak47 mark"></canvas><small>“ak47” as a 5×7 dot matrix. Dots light up blue near the cursor like neuron activations, and fire randomly once in a while. Home page only. Code: <code>assets/dots.js</code></small></span></div>
+      <div><span>Favicon</span><span><img src="../assets/favicon.svg" alt="" width="32" height="32" style="vertical-align:middle;border:1px solid var(--rule)"> <small>A 3×3 dot grid with one blue “active” dot. <code>assets/favicon.svg</code></small></span></div>
+      <div><span>Wordmark</span><span><b style="font-weight:500">ak47.tech</b> <small>· always lowercase, IBM Plex Mono Medium, never stylised further.</small></span></div>
+      <div><span>Tagline</span><span>Notes on building AI. <small>· used in the page title and home intro.</small></span></div>
+    </div>
+  </section>
+
+  <!-- COLOR -->
+  <section id="color">
+    <h2 class="label"><span>02 · Color</span></h2>
+    <p class="sg-p">Near-monochrome on purpose. Blue is the only color, and it always means “you can act on this”: links, hover, the active section, type labels.</p>
+    <div class="swatches">
+      <div class="sw"><i style="background:#fbfbfa"></i><div><b>bg</b>#FBFBFA · page</div></div>
+      <div class="sw"><i style="background:#ffffff"></i><div><b>surface</b>#FFFFFF · cards, figures</div></div>
+      <div class="sw"><i style="background:#111111"></i><div><b>ink</b>#111111 · titles, text</div></div>
+      <div class="sw"><i style="background:#8b8b88"></i><div><b>soft</b>#8B8B88 · dates, descriptions</div></div>
+      <div class="sw"><i style="background:#ececea"></i><div><b>rule</b>#ECECEA · hairlines</div></div>
+      <div class="sw"><i style="background:#f2f2ef"></i><div><b>code</b>#F2F2EF · code blocks</div></div>
+      <div class="sw"><i style="background:#2f5bff"></i><div><b>hi</b>#2F5BFF · the one accent</div></div>
+      <div class="sw"><i style="background:#b9771e"></i><div><b>guess</b>#B9771E · drafts only, never live</div></div>
+    </div>
+    <p class="sg-p" style="margin-top:16px;font-size:13px">Ratio to aim for on any screen: ~90% bg, ~8% ink and soft, ≤2% blue.</p>
+  </section>
+
+  <!-- TYPE -->
+  <section id="type">
+    <h2 class="label"><span>03 · Type</span></h2>
+    <p class="sg-p">Two families. <b style="color:var(--ink);font-weight:500">IBM Plex Mono</b> for everything structural (titles, labels, lists, UI). <b style="color:var(--ink);font-weight:500">Inter</b> only for long reading inside articles, because mono gets tiring past a few paragraphs. Both free on Google Fonts.</p>
+    <div class="spec">
+      <div><small>title · mono 500<br>26–36px / 1.2</small><span style="font:500 var(--fs-title)/1.2 var(--font-mono);letter-spacing:-.02em">The harness is the product</span></div>
+      <div><small>h2 article · mono 500<br>20px / 1.3</small><span style="font:500 20px/1.3 var(--font-mono)"><span style="color:var(--hi);font-weight:400">02</span>&nbsp; The loop</span></div>
+      <div><small>lede · inter 400<br>20px / 1.55</small><span style="font:400 20px/1.55 var(--font-read)">Give two teams the same model and they’ll ship agents that feel completely different.</span></div>
+      <div><small>reading · inter 400<br>17px / 1.75</small><span style="font:400 17px/1.75 var(--font-read);color:#2a2a28">A tool is a function plus a description the model can read: a name, what it does, and a schema for its arguments.</span></div>
+      <div><small>ui · mono 400<br>15px / 1.65</small><span>Hybrid retrieval over 216k medical documents</span></div>
+      <div><small>label · mono 400<br>12px · caps · .12em</small><span style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)">Latest · All posts →</span></div>
+    </div>
+    <h3 class="sg-h" style="font-size:15px;margin-top:28px">Spacing</h3>
+    <p class="sg-p" style="font-size:13px">4px base. Sections are 64px apart, rows have 12px padding, the page is 760px wide with 16px side gutters on phones. Corners are always square.</p>
+    <div class="spacer"><span style="width:4px;height:4px"></span><span style="width:8px;height:8px"></span><span style="width:12px;height:12px"></span><span style="width:16px;height:16px"></span><span style="width:24px;height:24px"></span><span style="width:32px;height:32px"></span><span style="width:48px;height:48px"></span><span style="width:64px;height:64px"></span></div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section id="components">
+    <h2 class="label"><span>04 · Components</span></h2>
+    <div class="spec">
+      <div><small>section label<br><code>h2.label</code></small><div class="demo"><h2 class="label" style="margin:0"><span>Latest</span><a href="#">all posts →</a></h2></div></div>
+      <div><small>post row<br><code>a.row</code><br>date · type + title + one line · length</small><div class="demo"><div class="rows"><a class="row" href="#components"><span class="when">dec 2026</span><span><span class="type">method</span><span class="n" style="display:inline">The harness is the product</span><span class="d">What turns a model into an agent</span></span><span class="k">9 min</span></a></div></div></div>
+      <div><small>filters<br><code>.filters button</code></small><div class="demo"><div class="filters" style="margin:0"><button aria-pressed="true">all</button><button aria-pressed="false">signal</button><button aria-pressed="false">methods</button></div></div></div>
+      <div><small>key / value<br><code>dl.kv</code></small><div class="demo"><dl class="kv"><dt>github</dt><dd>anudeep11k</dd><dt>location</dt><dd>Irving, TX</dd></dl></div></div>
+      <div><small>callout<br><code>.callout</code></small><div class="demo prose" style="font-size:15px"><div class="callout" style="margin:0"><p><strong>Rule of thumb:</strong> every token in the window should earn its place.</p></div></div></div>
+      <div><small>code block<br><code>pre</code></small><div class="demo prose"><pre style="margin:0"><code><span class="k">for</span> step <span class="k">in</span> range(max_steps):   <span class="c"># the whole agent</span>
+    reply = model.generate(messages)</code></pre></div></div>
+      <div><small>quote<br><code>blockquote</code></small><div class="demo prose"><blockquote style="margin:0">agent = model + harness</blockquote></div></div>
+      <div><small>draft marker<br><code>.guess</code></small><div class="demo"><span class="guess">Unconfirmed text</span> <small class="soft">· must be gone before publishing</small></div></div>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <section id="content">
+    <h2 class="label"><span>05 · Content</span></h2>
+    <p class="sg-p">Five sections. Every post belongs to exactly one, and its label shows in blue on every list.</p>
+    <div class="scroll"><table class="ct">
+      <tr><th>Section</th><th>What it is</th><th>Length</th><th>Rhythm</th></tr>
+      <tr><td><b style="font-weight:500">signal</b></td><td>The week in AI. Five links, one line each on <i>why it matters</i>, plus one thing to try.</td><td>3 min</td><td>weekly</td></tr>
+      <tr><td><b style="font-weight:500">methods</b></td><td>Plain-language explainers of how a technique works: harnesses, hybrid retrieval, evals, voice latency.</td><td>8–12 min</td><td>2 / month</td></tr>
+      <tr><td><b style="font-weight:500">papers</b></td><td>Notes on one paper: the idea in a line, how it works, what to steal for your own builds.</td><td>5 min</td><td>as read</td></tr>
+      <tr><td><b style="font-weight:500">builds</b></td><td>Logs from projects like Sam: decisions, numbers, what broke. Links back to the portfolio.</td><td>5–10 min</td><td>per milestone</td></tr>
+      <tr><td><b style="font-weight:500">notes</b></td><td>TIL-sized: a bug, a trick, a surprising result. Posted the same day.</td><td>1–2 min</td><td>anytime</td></tr>
+    </table></div>
+
+    <h3 class="sg-h" style="font-size:15px;margin-top:36px">Voice</h3>
+    <p class="sg-p" style="font-size:14px">A builder explaining to a smart friend. First person, plain words, concrete numbers. Teach the mechanism, not the hype.</p>
+    <div class="two">
+      <div class="do"><b>Do</b><p>“Hybrid retrieval found the right paragraph in 9 of 10 test questions; BM25 alone found 6.”</p></div>
+      <div class="dont"><b>Don’t</b><p>“This revolutionary, game-changing RAG pipeline unlocks unprecedented accuracy.”</p></div>
+      <div class="do"><b>Do</b><p>Titles in sentence case that say the claim: “The harness is the product”.</p></div>
+      <div class="dont"><b>Don’t</b><p>Clickbait or Title Case: “You Won’t Believe What Agents Can Do”.</p></div>
+    </div>
+
+    <h3 class="sg-h" style="font-size:15px;margin-top:36px">Rules for every post</h3>
+    <div class="spec">
+      <div><span>URL</span><small>One short lowercase word or two, at the root: <code>ak47.tech/harness</code>, <code>ak47.tech/hybrid-retrieval</code>. Never change it after publishing.</small></div>
+      <div><span>Title</span><small>Sentence case, under 60 characters, states the idea.</small></div>
+      <div><span>Description</span><small>One sentence, under 160 characters: what the reader will understand after reading. Used in the list row and link previews.</small></div>
+      <div><span>Meta line</span><small><code>SECTION · TOPIC · MON YYYY · N min read</code></small></div>
+      <div><span>Structure</span><small>A lede, then numbered H2 sections (01, 02…) with a contents list for anything over 5 min. End with the “all posts / say hi” line.</small></div>
+      <div><span>Figures</span><small>Inline SVG in the site palette: white box, hairline border, black and blue only, mono labels. Caption as <code>FIG. N — WHAT IT SHOWS</code>.</small></div>
+      <div><span>Sources</span><small>Link every claim, model name or number to where it came from. News items always link the original source.</small></div>
+      <div><span>Before publishing</span><small>No <code>.guess</code> left, links work, reads well on a phone, added to the home list, the archive and <code>feed.xml</code>.</small></div>
+    </div>
+  </section>
+
+  <!-- FILES -->
+  <section id="files">
+    <h2 class="label"><span>06 · Files</span></h2>
+    <div class="spec">
+      <div><code>assets/tokens.css</code><small>Every color, font, size and spacing value. Change it here and the whole site follows.</small></div>
+      <div><code>assets/site.css</code><small>All components and the article styles, built on the tokens.</small></div>
+      <div><code>assets/dots.js</code><small>The animated dot-matrix mark.</small></div>
+      <div><code>assets/favicon.svg</code><small>Browser tab icon.</small></div>
+      <div><code>templates/post.html</code><small>Copy to <code>your-slug/index.html</code> to start a new post.</small></div>
+      <div><code>feed.xml</code><small>RSS feed. Add an &lt;item&gt; at the top for every new post.</small></div>
+    </div>
+  </section>
+
+  <footer class="foot"><span>© 2026 ak47.tech</span><span><a href="../">home</a> · <a href="../writing/">all posts</a></span></footer>
+</div>
+<script src="../assets/dots.js"></script>
+</body>
+</html>

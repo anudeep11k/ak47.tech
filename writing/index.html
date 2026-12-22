@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<title>All posts · ak47.tech</title><meta name="description" content="Every post on ak47.tech: AI news, methods, paper notes, build logs and short notes."></head><body><div class="page">
+  <header class="top">
+    <a class="brand" href="../">ak47.tech</a>
+    <nav aria-label="Sections">
+      <a href="../writing/?s=signal">signal</a><a href="../writing/?s=methods">methods</a><a href="../writing/?s=papers">papers</a><a href="../writing/?s=builds">builds</a><a href="../writing/?s=notes">notes</a><a href="../about/">about</a>
+    </nav>
+  </header>
+  <section>
+    <h2 class="label"><span>All posts</span><span id="count"></span></h2>
+    <div class="filters" role="group" aria-label="Filter by section">
+      <button data-s="all" aria-pressed="true">all</button><button data-s="signal" aria-pressed="false">signal</button><button data-s="methods" aria-pressed="false">methods</button><button data-s="papers" aria-pressed="false">papers</button><button data-s="builds" aria-pressed="false">builds</button><button data-s="notes" aria-pressed="false">notes</button>
+    </div>
+    <p class="soft" id="blurb" style="margin:0 0 20px;font-size:13px"></p>
+    <div class="rows" id="list">
+      <a class="row" data-s="signal" href="../signal-001/"><span class="when">dec 22</span><span><span class="type">signal</span><span class="n" style="display:inline">Signal #001: agents are doing real work, and nobody is watching</span><span class="d">Agent oversight, an AI-agent hacking campaign, chip export controls, China’s AI law, nurses vs AI</span></span><span class="k">4 min</span></a>
+      <a class="row" data-s="methods" href="../hybrid-retrieval/"><span class="when">dec 22</span><span><span class="type">method</span><span class="n" style="display:inline">Hybrid retrieval, explained</span><span class="d">BM25 + dense search, fused with RRF and reranked: better context for RAG</span></span><span class="k">8 min</span></a>
+      <a class="row" data-s="methods" href="../harness/"><span class="when">dec 2026</span><span><span class="type">method</span><span class="n" style="display:inline">The harness is the product</span><span class="d">What turns a model into an agent: loop, tools, context, memory, permissions</span></span><span class="k">9 min</span></a>
+      <div class="row" data-s="papers"><span class="when guess">soon</span><span><span class="type">paper</span><span class="n guess" style="display:inline">Paper notes: a paper you’re reading</span><span class="d guess">The idea in one line, how it works, what to steal for your own builds</span></span><span class="k">draft</span></div>
+      <div class="row" data-s="builds"><span class="when guess">soon</span><span><span class="type">build log</span><span class="n guess" style="display:inline">Building Sam: putting an AI on the phone</span><span class="d guess">Latency budgets, interruptions and why voice agents fail differently</span></span><span class="k">draft</span></div>
+      <div class="row" data-s="notes"><span class="when guess">soon</span><span><span class="type">note</span><span class="n guess" style="display:inline">TIL: a short thing you learned</span><span class="d guess">Two or three paragraphs, posted the same day</span></span><span class="k">2 min</span></div>
+    </div>
+  </section>
+  <footer class="foot"><span>© 2026 ak47.tech</span><span><a href="../styleguide/">style guide</a> · <a href="../about/#contact">contact</a></span></footer>
+</div>
+<script>
+(function () {
+  var blurbs = { all: 'Everything, newest first.', signal: 'Signal: the week in AI. Five links, one line each on why it matters.', methods: 'Methods: plain-language explainers of how AI systems actually work.', papers: 'Papers: notes on research papers, with what to steal for your own builds.', builds: 'Builds: logs from things I’m making, including what broke.', notes: 'Notes: short things learned, posted the same day.' };
+  var btns = document.querySelectorAll('.filters button'), rows = document.querySelectorAll('#list .row');
+  function set(s) {
+    if (!blurbs[s]) s = 'all'; var n = 0;
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.s === s); });
+    rows.forEach(function (r) { var show = s === 'all' || r.dataset.s === s; r.style.display = show ? '' : 'none'; if (show) n++; });
+    document.getElementById('blurb').textContent = blurbs[s];
+    document.getElementById('count').textContent = n + (n === 1 ? ' post' : ' posts');
+    document.querySelectorAll('.top nav a').forEach(function (a) { a.toggleAttribute('aria-current', a.textContent === s); });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.s); history.replaceState(null, '', b.dataset.s === 'all' ? './' : '?s=' + b.dataset.s); }); });
+  set(new URLSearchParams(location.search).get('s') || 'all');
+})();
+</script>
+</body></html>

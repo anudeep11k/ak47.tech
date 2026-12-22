@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>ak47.tech</title>
+  <link>https://ak47.tech/</link>
+  <description>Notes on building AI: methods, paper notes, weekly AI news and build logs by Anudeep Kalyadapu.</description>
+  <language>en</language>
+  <atom:link href="https://ak47.tech/feed.xml" rel="self" type="application/rss+xml"/>
+  <lastBuildDate>Tue, 22 Dec 2026 22:00:00 +0000</lastBuildDate>
+  <item>
+    <title>Signal #001: agents are doing real work, and nobody is watching</title>
+    <link>https://ak47.tech/signal-001</link>
+    <guid>https://ak47.tech/signal-001</guid>
+    <category>signal</category>
+    <pubDate>Tue, 22 Dec 2026 21:00:00 +0000</pubDate>
+    <description>The week in AI, Dec 15–22, 2026: agent oversight, an AI-agent hacking campaign, chip export controls, China’s AI law and nurses striking over AI.</description>
+  </item>
+  <item>
+    <title>Hybrid retrieval, explained</title>
+    <link>https://ak47.tech/hybrid-retrieval</link>
+    <guid>https://ak47.tech/hybrid-retrieval</guid>
+    <category>methods</category>
+    <pubDate>Tue, 22 Dec 2026 20:00:00 +0000</pubDate>
+    <description>Why combining keyword search (BM25) with semantic search, then fusing and reranking, retrieves better context for RAG than either alone.</description>
+  </item>
+  <item>
+    <title>The harness is the product</title>
+    <link>https://ak47.tech/harness</link>
+    <guid>https://ak47.tech/harness</guid>
+    <category>methods</category>
+    <pubDate>Thu, 03 Dec 2026 22:00:00 +0000</pubDate>
+    <description>What an AI agent harness is and how its pieces work: the loop, tools, context, memory, permissions and observability.</description>
+  </item>
+</channel>
+</rss>

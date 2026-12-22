@@ -1,0 +1,32 @@
+/* ak47.tech design tokens — the single source for fonts, colors, sizes and spacing.
+   Change a value here and every page follows. */
+:root {
+  /* color */
+  --bg: #fbfbfa;        /* page background, off-white paper */
+  --surface: #ffffff;   /* cards, callouts, figures */
+  --ink: #111111;       /* primary text, titles */
+  --soft: #8b8b88;      /* secondary text, dates, descriptions */
+  --rule: #ececea;      /* hairlines and borders */
+  --code: #f2f2ef;      /* code backgrounds */
+  --hi: #2f5bff;        /* the one accent: links, hover, active, type labels */
+  --guess: #b9771e;     /* draft-only marker for unconfirmed text */
+
+  /* type */
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;  /* UI, titles, labels */
+  --font-read: Inter, system-ui, -apple-system, sans-serif;      /* long-form reading */
+  --fs-label: 12px;     /* uppercase section labels, meta */
+  --fs-ui: 15px;        /* body UI text, rows */
+  --fs-read: 17px;      /* article body */
+  --fs-lede: 20px;      /* article first paragraph, H2 in articles */
+  --fs-title: clamp(26px, 4.4vw, 36px); /* article title */
+  --lh-ui: 1.65;
+  --lh-read: 1.75;
+  --track-label: .12em;
+
+  /* layout + spacing (4px base) */
+  --measure: 760px;     /* max content width */
+  --gutter: 16px;       /* phone side padding */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px; --space-18: 72px;
+  --radius: 0;          /* square corners everywhere */
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ak47.tech · notes on building AI</title>
+<meta name="description" content="Methods, paper notes, AI news and builds from Anudeep Kalyadapu: agents, retrieval and voice AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="application/rss+xml" title="ak47.tech" href="feed.xml">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  #dots { display: block; width: 210px; height: 66px; margin-bottom: 32px; cursor: crosshair; }
+  .intro { margin: 0 0 72px; max-width: 580px; }
+  .intro b { font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="./">ak47.tech</a>
+    <nav aria-label="Sections">
+      <a href="writing/?s=signal">signal</a><a href="writing/?s=methods">methods</a><a href="writing/?s=papers">papers</a><a href="writing/?s=builds">builds</a><a href="writing/?s=notes">notes</a><a href="about/">about</a>
+    </nav>
+  </header>
+
+  <canvas id="dots" aria-label="ak47"></canvas>
+  <p class="intro"><b>Notes on building AI.</b> Methods, paper notes, the week’s AI news and things I’m building, mostly agents, retrieval and voice. <span class="soft">By <a href="about/" style="text-decoration:underline;text-underline-offset:3px">Anudeep Kalyadapu</a>, Irving, Texas.</span></p>
+
+  <section>
+    <h2 class="label"><span>Latest</span><a href="writing/">all posts →</a></h2>
+    <div class="rows">
+      <a class="row" href="signal-001/"><span class="when">dec 22</span><span><span class="type">signal</span><span class="n" style="display:inline">Signal #001: agents are doing real work, and nobody is watching</span><span class="d">Agent oversight, an AI-agent hacking campaign, chip export controls, China’s AI law, nurses vs AI</span></span><span class="k">4 min</span></a>
+      <a class="row" href="hybrid-retrieval/"><span class="when">dec 22</span><span><span class="type">method</span><span class="n" style="display:inline">Hybrid retrieval, explained</span><span class="d">BM25 + dense search, fused with RRF and reranked: better context for RAG</span></span><span class="k">8 min</span></a>
+      <a class="row" href="harness/"><span class="when">dec 2026</span><span><span class="type">method</span><span class="n" style="display:inline">The harness is the product</span><span class="d">What turns a model into an agent: loop, tools, context, memory, permissions</span></span><span class="k">9 min</span></a>
+      <div class="row"><span class="when guess">soon</span><span><span class="type">build log</span><span class="n guess" style="display:inline">Building Sam: putting an AI on the phone</span><span class="d guess">Latency budgets, interruptions and why voice agents fail differently</span></span><span class="k">draft</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="label"><span>Builds</span><a href="about/">portfolio →</a></h2>
+    <div class="rows">
+      <a class="row" href="about/#sam"><span class="when">now</span><span><span class="n">Sam</span><span class="d">AI interviewer that runs phone screens</span></span><span class="k">voice</span></a>
+      <a class="row" href="https://github.com/anudeep11k/medical-rag-chatbot"><span class="when">rag</span><span><span class="n">medical-rag</span><span class="d">BM25 + MedCPT retrieval over 216k docs, Mistral-7B</span></span><span class="k">code ↗</span></a>
+      <a class="row" href="about/#oss"><span class="when">oss</span><span><span class="n">Kaia bounties ×3</span><span class="d">Subgraphs and a Telegram bot, all approved and paid</span></span><span class="k">more →</span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="label"><span>Subscribe</span></h2>
+    <p class="soft" style="margin:0">New posts land here first. Follow with <a href="feed.xml" style="text-decoration:underline;text-underline-offset:3px">RSS</a>. <span class="guess">An email list comes later.</span></p>
+  </section>
+
+  <footer class="foot"><span>© 2026 ak47.tech</span><span><a href="styleguide/">style guide</a> · <a href="about/#contact">contact</a></span></footer>
+</div>
+<script src="assets/dots.js"></script>
+</body>
+</html>
